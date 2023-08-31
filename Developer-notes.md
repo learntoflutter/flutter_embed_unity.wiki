@@ -1,3 +1,50 @@
+# Running the example
+
+Running the example project is the best way to get started developing for this plugin. See [Running the Example](https://github.com/jamesncl/flutter_embed_unity/wiki/Running-the-example) for instructions.
+
+
+# Miscellaneous developer notes
+
+## Unity classes .jar
+
+The Android package contains a JAR file in `flutter_embed_unity\flutter_embed_unity_2022_3_android\android\libs` containing bits of Unity code for Android such as the `UnityPlayer` which basically runs Unity. This was copied from the Unity editor install folder, for example at `Unity Editors\2022.3.7f1\Editor\Data\PlaybackEngines\AndroidPlayer\Variations\il2cpp\Release\Classes`, and renamed to make it clear which version of Unity it is from. 
+
+It is included in the Android plugin project via a dependency in `flutter_embed_unity\flutter_embed_unity_2022_3_android\android\build.gradle`:
+
+```
+compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+```
+
+> To develop for a different version of Unity, make sure to replace this file!
+
+
+## UnityFramework.framework
+
+The iOS package contains a framework file at `flutter_embed_unity\flutter_embed_unity_2022_3_ios\ios\UnityFramework.framework`, which is required for the plugin to build and for `import UnityFramework` to work. Without this you will get `No such module UnityFramework`. It was extracted from the  
+ `DerivedData` folder after building the launcher Xcode project which Unity exports.
+
+It is included into the iOS plugin build by adding this to `flutter_embed_unity_2022_3_ios/ios/flutter_embed_unity_ios.podspec`: 
+
+```
+# Add UnityFramework
+s.vendored_frameworks = 'UnityFramework.framework'
+```
+
+Then run `pod install` from `flutter_embed_unity_2022_3_ios/example/iOS`
+
+> To develop for a different version of Unity, make sure to rebuild UnityFramework!
+
+
+## `-Wl,-U,_FlutterEmbedUnityIos_sendToFlutter`
+
+This is a slight hack borrowed from https://pub.dev/packages/flutter_unity which allows us to easily send messages from Unity to Flutter without having to mess around with manually editing Unity files.
+
+> `-Wl` allows us to pass additional options to the linker (`ld`) when it is invoked
+> `-U` tells the linker to force the symbol `_FlutterEmbedUnityIos_sendToFlutter` to be entered in the output file as an undefined symbol. It will be linked instead to a C function defined in `flutter_embed_unity_2022_3_ios/ios/Classes/SendToFlutter.swift`
+
+See [the linker documentation](https://linux.die.net/man/1/ld) for more 
+
+
 # Developing for other LTS versions of Unity
 
 Because this is a [federated plugin](https://docs.flutter.dev/packages-and-plugins/developing-packages), supporting other versions of Unity can be achieved by developing a separate package. This will prevent having to have confusing branching logic in native code to handle different behaviours of different versions of Unity, allow them to be maintained and updated separately and giving the user more control and stability. The [pubspec.yaml for the public facing package](https://github.com/jamesncl/flutter_embed_unity/blob/main/flutter_embed_unity/pubspec.yaml) defines which packages are currently the default 'endorsed' package, for example:
