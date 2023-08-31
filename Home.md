@@ -15,10 +15,11 @@ If you want to do development on the plugin, you should use the platform impleme
 - Install Unity 2022.3 LTS
 - Open [the example Unity project](https://github.com/jamesncl/flutter_embed_unity/tree/main/example_unity_2022_3_project)
 - In Unity, go to `Flutter Embed -> Export project to Flutter app` (iOS or Android), and choose the export folder you created earlier
-- Open the example Flutter project:
+- For iOS: In project navigator, expand the Unity-iPhone project, and select the Data folder. In the Inspector, under Target Membership, change the target membership to UnityFramework. Then select the Unity-iPhone project, then in the editor select the Unity-iPhone project under PROJECTS, then select the Build Settings tab. In the Build Settings tab, find the 'Other linker Flags' setting (you can use the search box to help you find it). Add the following : '-Wl,-U,_FlutterEmbedUnityIos_sendToFlutter'
+- Now you can run the example project (on a real device, not an emulator) at:
   - `flutter_embed_unity/flutter_embed_unity_2022_3_android/example` for Android or
   - `flutter_embed_unity/flutter_embed_unity_2022_3_ios/example` for iOS
-- Run the project (on a real device!)
+
 
 
 # Building the plugin
