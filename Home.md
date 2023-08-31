@@ -100,6 +100,8 @@ An example Unity project should also be created at the root of the repository to
 
 The following may be useful for plugin developers
 
+- [Unity manual: Structure of a Unity Xcode Project](https://docs.unity3d.com/Manual/StructureOfXcodeProject.html)
+- [Unity manual: Structure of an Android project](https://docs.unity3d.com/Manual/android-gradle-overview.html)
 - [https://docs.unity3d.com/2022.3/Documentation/Manual/UnityasaLibrary.html](https://docs.unity3d.com/2022.3/Documentation/Manual/UnityasaLibrary.html)
 - [Official documentation of integrating Unity into an app](https://github.com/Unity-Technologies/uaal-example/blob/master/docs/android.md)
 - Old and very out of date but still useful background: [https://forum.unity.com/threads/using-unity-as-a-library-in-native-ios-android-apps.685195/](https://forum.unity.com/threads/using-unity-as-a-library-in-native-ios-android-apps.685195/)
