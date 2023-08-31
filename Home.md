@@ -21,7 +21,16 @@ If you want to do development on the plugin, you should use the platform impleme
 - Run the project (on a real device!)
 
 
-# Miscellaneous developer notes
+# Building the plugin
+
+After you have successfully built and run the example, you should be able to build and develop the plugin. 
+
+On Android Studio, open `flutter_embed_unity/flutter_embed_unity_2022_3_android` Flutter project, then open one of the Kotlin files under the `android` subfolder, then click on "Open for editing in Android Studio" at the top right (or go to `Tools -> Flutter -> Open for editing in Android Studio`). This should open the Android subproject, with the example project also in the source navigator so it can compile correctly.
+
+In Xcode, open `flutter_embed_unity/flutter_embed_unity_2022_3_ios/example/ios/Runner.xcworkspace`, then in the project navigator go to `Pods/Development Pods/hello/../../example/ios/.symlinks/plugins/flutter_embed_unity` to find the plugin Swift files.
+
+
+# Developer notes
 
 ## Unity classes .jar
 
