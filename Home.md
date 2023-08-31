@@ -1,6 +1,6 @@
 # Running the example
 
-There are 3 example projects: one for the public facing package, which will run on both iOS and Android (`flutter_embed_unity/flutter_embed_unity/example`), one for the Android platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_android/example`) and one for the iOS platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_ios/example`)
+There are 3 example projects: one for the app-facing package, which will run on both iOS and Android (`flutter_embed_unity/flutter_embed_unity/example`), one for the Android platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_android/example`) and one for the iOS platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_ios/example`)
 
 If you just want to test the example, use the public facing package example.
 
