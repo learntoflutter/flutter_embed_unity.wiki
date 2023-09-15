@@ -1,6 +1,39 @@
+# Notes for contributors
+
+This plugin was designed as a [federated plugin](https://docs.flutter.dev/packages-and-plugins/developing-packages#federated-plugins) to make it easier to support multiple versions of Unity. Instead of having confusing branching code for different versions of Unity, and cases where fixing a problem with one version of Unity will break another, the idea is to create separate sub-packages which can be maintained and updated separately.
+
+This plugin is organised as follows:
+
+- `flutter_embed_unity`: this is the main app-facing package, which you should depend on in your Flutter app's `pubspec.yaml`
+- `flutter_embed_unity_2022_3_android`: the Android platform package for this plugin, supporting Unity 2022.3 LTS
+- `flutter_embed_unity_2022_3_ios`: the iOS platform package for this plugin, supporting Unity 2022.3 LTS
+- `flutter_embed_unity_platform_interface`: The package that glues the app-facing package to the platform package(s). This package declares an interface that any platform package must implement to support the app-facing package. Having a single package that defines this interface ensures that all platform packages implement the same functionality in a uniform way.
+- `example_unity_2022_3_project`: a Unity project for building into the example project, for demo and development purposes
+
+For example, if you wanted to support Unity 2019.4 on Android, you would create a separate package called `flutter_embed_unity_2019_4_android` by copying the `flutter_embed_unity_2022_3_android` and making changes as required (it would be best to keep the structure as similar as possible to help maintainability by other contributors).
+
+A separate example Unity project for that version of Unity should also be created at the root of the repository to be used in the example app.
+
+The [pubspec.yaml for the public facing package](https://github.com/jamesncl/flutter_embed_unity/blob/main/flutter_embed_unity/pubspec.yaml) defines which packages are currently the default 'endorsed' package, for example:
+
+```
+flutter:
+  plugin:
+    platforms:
+      android:
+        default_package: flutter_embed_unity_2022_3_android
+      ios:
+        default_package: flutter_embed_unity_2022_3_ios
+```
+
+The user can choose to use `flutter_embed_unity_2019_4_android` instead by depending on it directly it in their app's pubspec.yaml. Alternatively, for newer LTS versions of Unity, the default endorsed package could be updated as a breaking change.
+
+
 # Running the example
 
-There are 3 example projects: one for the app-facing package, which will run on both iOS and Android (`flutter_embed_unity/flutter_embed_unity/example`), one for the Android platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_android/example`) and one for the iOS platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_ios/example`)
+The best way to get started with development is to run the example first.
+
+There are 3 example projects: one for the app-facing package, which will run on both iOS and Android (`flutter_embed_unity/flutter_embed_unity/example`), one for the Android platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_android/example`) and one for the iOS platform implementation package (`flutter_embed_unity/flutter_embed_unity_2022_3_ios/example`).
 
 If you just want to test the example, use the public facing package example.
 
@@ -71,29 +104,6 @@ This is a slight hack borrowed from https://pub.dev/packages/flutter_unity which
 > `-U` tells the linker to force the symbol `_FlutterEmbedUnityIos_sendToFlutter` to be entered in the output file as an undefined symbol. It will be linked instead to a C function defined in `flutter_embed_unity_2022_3_ios/ios/Classes/SendToFlutter.swift`
 
 See [the linker documentation](https://linux.die.net/man/1/ld) for more 
-
-
-# Developing for other LTS versions of Unity
-
-Because this is a [federated plugin](https://docs.flutter.dev/packages-and-plugins/developing-packages), supporting other versions of Unity can be achieved by developing a separate package. This will prevent having to have confusing branching logic in native code to handle different behaviours of different versions of Unity, allow them to be maintained and updated separately and giving the user more control and stability. The [pubspec.yaml for the public facing package](https://github.com/jamesncl/flutter_embed_unity/blob/main/flutter_embed_unity/pubspec.yaml) defines which packages are currently the default 'endorsed' package, for example:
-
-```
-flutter:
-  plugin:
-    platforms:
-      android:
-        default_package: flutter_embed_unity_2022_3_android
-      ios:
-        default_package: flutter_embed_unity_2022_3_ios
-```
-
-If a different package was developed, for example `flutter_embed_unity_2021_3_android`, the user can choose to use that package instead by depending on it directly it in their app's pubspec.yaml.
-
-Only LTS versions of Unity should be supported, to maximise stability: otherwise, changes to undocumented features can more easily break the plugin.
-
-To develop a new package, an existing one should be copied as a template so that the native code structure remains as similar as possible and easier to maintain.
-
-An example Unity project should also be created at the root of the repository to be used in the example flutter app.
 
 
 # Resources
