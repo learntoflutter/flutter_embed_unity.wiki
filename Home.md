@@ -29,7 +29,7 @@ flutter:
 The user can choose to use `flutter_embed_unity_2019_4_android` instead by depending on it directly it in their app's pubspec.yaml. Alternatively, for newer LTS versions of Unity, the default endorsed package could be updated as a breaking change.
 
 
-# Running the example
+# Running the examples
 
 The best way to get started with development is to run the example first.
 
@@ -39,7 +39,7 @@ If you just want to test the example, use the public facing package example.
 
 If you want to do development on the plugin, you should use the platform implementation examples, because this will allow you to more easily edit the source code in Android Studio / xcode etc. with code completion, compiler warnings etc.
 
-## Running platform implementation examples
+## Preparing the examples for plugin development
 
 - Checkout the repository
 - Create a folder called `unityLibrary` at:
@@ -49,15 +49,47 @@ If you want to do development on the plugin, you should use the platform impleme
 - Open [the example Unity project](https://github.com/jamesncl/flutter_embed_unity/tree/main/example_unity_2022_3_project)
 - In Unity, go to `Flutter Embed -> Export project to Flutter app` (iOS or Android), and choose the export folder you created earlier
 - For iOS: In project navigator, expand the Unity-iPhone project, and select the Data folder. In the Inspector, under Target Membership, change the target membership to UnityFramework. Then select the Unity-iPhone project, then in the editor select the Unity-iPhone project under PROJECTS, then select the Build Settings tab. In the Build Settings tab, find the 'Other linker Flags' setting (you can use the search box to help you find it). Add the following : '-Wl,-U,_FlutterEmbedUnityIos_sendToFlutter'
-- Now you can run the example project (on a real device, not an emulator) at:
-  - `flutter_embed_unity/flutter_embed_unity_2022_3_android/example` for Android or
-  - `flutter_embed_unity/flutter_embed_unity_2022_3_ios/example` for iOS
 
+### Changing dependencies to local paths
 
+The examples can now be run. However, any local changes you make to plugin source code will not be picked up by the examples, because they depend on published versions. Therefore if you want to work on the plugin and use the examples to test changes, you need to change the dependencies to local paths.
 
-# Building the plugin
+For Android, change `flutter_embed_unity/flutter_embed_unity_2022_3_android/example/pubspec.yaml`:
 
-After you have successfully built and run the example, you should be able to build and develop the plugin. 
+```
+dependencies:
+  ...
+  flutter_embed_unity_2022_3_android: 
+    path: ../
+  flutter_embed_unity:
+    path: ../../flutter_embed_unity
+```
+
+For iOS, change `flutter_embed_unity/flutter_embed_unity_2022_3_ios/example/pubspec.yaml`:
+
+```
+dependencies:
+  ...
+  flutter_embed_unity_2022_3_ios: 
+    path: ../
+  flutter_embed_unity:
+    path: ../../flutter_embed_unity
+```
+
+Now to resolve a dependency conflict with local paths and published versions you also need to change `flutter_embed_unity/flutter_embed_unity/pubspec.yaml`:
+
+```
+dependencies:
+  ...
+  flutter_embed_unity_2022_3_android: 
+    path: ../flutter_embed_unity_2022_3_android
+  flutter_embed_unity_2022_3_ios:
+    path: ../flutter_embed_unity_2022_3_ios
+```
+
+# Develop the plugin
+
+Now you should be able to develop the plugin platform source code, and use the platform example projects to test your changes. 
 
 On Android Studio, open `flutter_embed_unity/flutter_embed_unity_2022_3_android` Flutter project, then open one of the Kotlin files under the `android` subfolder, then click on "Open for editing in Android Studio" at the top right (or go to `Tools -> Flutter -> Open for editing in Android Studio`). This should open the Android subproject, with the example project also in the source navigator so it can compile correctly.
 
