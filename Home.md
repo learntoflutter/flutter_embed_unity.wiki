@@ -39,6 +39,7 @@ If you just want to test the example, use the public facing package example.
 
 If you want to do development on the plugin, you should use the platform implementation examples, because this will allow you to more easily edit the source code in Android Studio / xcode etc. with code completion, compiler warnings etc.
 
+
 ## Preparing the examples for plugin development
 
 - Checkout the repository
@@ -49,6 +50,62 @@ If you want to do development on the plugin, you should use the platform impleme
 - Open [the example Unity project](https://github.com/jamesncl/flutter_embed_unity/tree/main/example_unity_2022_3_project)
 - In Unity, go to `Flutter Embed -> Export project to Flutter app` (iOS or Android), and choose the export folder you created earlier
 - For iOS: In project navigator, expand the Unity-iPhone project, and select the Data folder. In the Inspector, under Target Membership, change the target membership to UnityFramework. Then select the Unity-iPhone project, then in the editor select the Unity-iPhone project under PROJECTS, then select the Build Settings tab. In the Build Settings tab, find the 'Other linker Flags' setting (you can use the search box to help you find it). Add the following : '-Wl,-U,_FlutterEmbedUnityIos_sendToFlutter'
+
+
+## (Android only) Choose a combination of Gradle, AGP, JDK and Android Studio which works for you
+
+Unity 2022.3 is now relatively old, and the Android library project which is produced by the Unity 'export as a library' function relies on versions of Gradle, AGP and JDK which are gradually becoming obsolete. Therefore the example project may not build with your version of Android Studio out of the box due to some of the following issues:
+
+- Android Studio 2024 / Ladybug now bundles Java 21 as the built-in JDK
+- Flutter by default uses the JDK which is bundled with Android Studio.
+- Java 21 requires gradle 8.4 or later 
+- Later versions of Gradle are more picky about the version of NDK which is used, and Unity 2022.3 by default uses NDK 23.1.7779620 which comes bundled in Unity (see `flutter_embed_unity/example/android/unityLibrary/build.gradle`)
+- Different versions of Flutter have different expectations on what versions of Gradle and AGP are used (you may notice warnings when compiling)
+
+The solution to what combination of versions you use will depend on what constraints and dependencies you have in your own development environment. The following are some pieces of advice to help you resolve these problems.
+
+### Changing the version of Gradle and AGP to fit your version of Flutter
+
+The version of `com.android.application` in `flutter_embed_unity/example/android/settings.gradle` is the version of AGP (Android Gradle Plugin) used by the example project. The version of the `distributionUrl` in `flutter_embed_unity/example/android/gradle/wrapper/gradle-wrapper.properties` is the version of Gradle used. You can amend these as required. Use [the compatibility matrix](https://docs.gradle.org/current/userguide/compatibility.html) to figure out which versions of Gradle and AGP are compatible with each other.
+
+The following are the versions of Gradle and AGP which the `flutter create` command uses in new projects, for different versions of Flutter. These should be considered the recommended versions to use:
+
+**Flutter 3.29.0**
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.10.2-all.zip
+plugins {
+    id("com.android.application") version "8.7.0" apply false
+    id("org.jetbrains.kotlin.android") version "1.8.22" apply false
+}
+```
+
+**Flutter 3.24.5 & 3.27.4**
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.3-all.zip
+plugins {
+    id "com.android.application" version "8.1.0" apply false
+    id "org.jetbrains.kotlin.android" version "1.8.22" apply false
+}
+```
+
+Futter 3.22.3 & 3.19.6
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-7.6.3-all.zip
+plugins {
+    id "com.android.application" version "7.3.0" apply false
+    id "org.jetbrains.kotlin.android" version "1.7.10" apply false
+}
+```
+
+Flutter 3.16.9
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-all.zip
+ext.kotlin_version = '1.7.10'
+plugins {
+    id "com.android.application" version "7.3.0" apply false
+}
+```
+
 
 ### Changing dependencies to local paths
 
