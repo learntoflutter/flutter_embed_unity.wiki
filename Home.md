@@ -88,7 +88,7 @@ plugins {
 }
 ```
 
-Futter 3.22.3 & 3.19.6
+**Flutter 3.22.3 & 3.19.6**
 ```
 distributionUrl=https\://services.gradle.org/distributions/gradle-7.6.3-all.zip
 plugins {
@@ -97,7 +97,7 @@ plugins {
 }
 ```
 
-Flutter 3.16.9
+**Flutter 3.16.9**
 ```
 distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-all.zip
 ext.kotlin_version = '1.7.10'
@@ -106,8 +106,50 @@ plugins {
 }
 ```
 
+### Downgrading the version of JDK used by Android Studio
 
-### Changing dependencies to local paths
+You can downgrade later versions of Android Studio to use earlier versions of JDK, which support earlier versions of Gradle and may resolve build errors. For example, Android Studio Ladybug by default uses JDK 21, which will not build the example projects because it requires Gradle 8.4. You can change this to use JDK 17 instead, which still supports the versions of Gradle used in the example project.
+
+- download the latest version of OpenJDK 17.x (on a Mac, it's recommended to download to `/Library/Java/JavaVirtualMachines/`, which is where Android Studio will look for external JDKs)
+- tell Flutter to use the JDK using `flutter config --jdk-dir` - for example if you have downloaded to `/Library/Java/JavaVirtualMachines/`, use `flutter config --jdk-dir /Library/Java/JavaVirtualMachines/jdk-17.0.2.jdk/Contents/Home`
+- set JAVA_HOME to the same location
+- open the Android sub-project, go to All Settings -> Build, Execution & Deployment -> Build Tools -> Gradle, change the android Gradle project to use the new Gradle JDK)
+
+
+### Upgrading the Unity project to use JDK 21 / Gradle 8.4
+
+Alternatively if you prefer to use JDK 21 with the latest Android Studio, you need to take some steps to get it to work:
+
+1. Use versions of flutter which support later versions of Gradle, for example Flutter 3.29, and update `example/android/settings.gradle` and `example/android/gradle/wrapper/gradle-wrapper.properties` to use suitable versions of Gradle and AGP:
+
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.10.2-all.zip
+plugins {
+    id("com.android.application") version "8.7.0" apply false
+    id("org.jetbrains.kotlin.android") version "1.8.22" apply false
+}
+```
+
+2. Set `ndkVersion = "27.0.12077973"` in `example/android/app/build.gradle`
+3. Remove `ndkPath` from `example/android/app/unityLibrary/build.gradle` which points to the older NDK embedded with Unity and instead set `ndkVersion = "27.0.12077973"`
+4. Install NDK 27.0.12077973 using Android Studio SDK manager
+5. Update source compatibility targets in `example/app/android/build.gradle`:
+```
+compileOptions {
+      sourceCompatibility JavaVersion.VERSION_17
+      targetCompatibility JavaVersion.VERSION_17
+}
+ 
+kotlinOptions {
+    jvmTarget = JavaVersion.VERSION_17
+}
+```
+
+5. Add `namespace 'com.UnityTechnologies.XR.Manifest'` to `example/app/android/unityLibrary/xrmanifest.androidlib/build.gradle`
+
+
+
+## Changing dependencies to local paths
 
 The examples can now be run. However, any local changes you make to plugin source code will not be picked up by the examples, because they depend on published versions. Therefore if you want to work on the plugin and use the examples to test changes, you need to change the dependencies to local paths.
 
