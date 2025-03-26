@@ -190,9 +190,7 @@ dependencies:
 
 Now you should be able to develop the plugin platform source code, and use the platform example projects to test your changes. 
 
-On Android Studio, open `flutter_embed_unity/flutter_embed_unity_2022_3_android` Flutter project, then open one of the Kotlin files under the `android` subfolder, then click on "Open for editing in Android Studio" at the top right (or go to `Tools -> Flutter -> Open for editing in Android Studio`). This should open the Android subproject, with the example project also in the source navigator so it can compile correctly.
-
-In Xcode, open `flutter_embed_unity/flutter_embed_unity_2022_3_ios/example/ios/Runner.xcworkspace`, then in the project navigator go to `Pods/Development Pods/hello/../../example/ios/.symlinks/plugins/flutter_embed_unity` to find the plugin Swift files.
+Follow [the Flutter documentation on opening plugin code in Android Studio or Xcode](https://docs.flutter.dev/packages-and-plugins/developing-packages#step-2b-add-android-platform-code-kt-java) to get syntax highlighting etc. to work properly.
 
 
 # Developer notes
