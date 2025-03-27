@@ -106,6 +106,15 @@ plugins {
 }
 ```
 
+Note that if you upgrade the example project to gradle 8 or later, you may encounter a `Namespace not specified` build error. This is because the example project includes an AR library which is still using the old Gradle 7. To resolve this, remove the package name `com.UnityTechnologies.XR.Manifest` from `example/android/unityLibrary/xrmanifest.androidlib/AndroidManifset.xml` and add it to `example/android/unityLibrary/xrmanifest.androidlib/build.gradle`:
+
+```
+android {
+    namespace 'com.UnityTechnologies.XR.Manifest'
+    ...
+}
+```
+
 ### Downgrading the version of JDK used by Android Studio
 
 You can downgrade later versions of Android Studio to use earlier versions of JDK, which support earlier versions of Gradle and may resolve build errors. For example, Android Studio Ladybug by default uses JDK 21, which will not build the example projects because it requires Gradle 8.4. You can change this to use JDK 17 instead, which still supports the versions of Gradle used in the example project.
