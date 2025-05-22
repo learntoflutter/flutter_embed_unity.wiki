@@ -64,6 +64,7 @@ Unity 2022.3 is now relatively old, and the Android library project which is pro
 
 The solution to what combination of versions you use will depend on what constraints and dependencies you have in your own development environment. The following are some pieces of advice to help you resolve these problems.
 
+
 ### Changing the version of Gradle and AGP to fit your version of Flutter
 
 The version of `com.android.application` in `flutter_embed_unity/example/android/settings.gradle` is the version of AGP (Android Gradle Plugin) used by the example project. The version of the `distributionUrl` in `flutter_embed_unity/example/android/gradle/wrapper/gradle-wrapper.properties` is the version of Gradle used. You can amend these as required. Use [the compatibility matrix](https://docs.gradle.org/current/userguide/compatibility.html) to figure out which versions of Gradle and AGP are compatible with each other.
@@ -106,7 +107,8 @@ plugins {
 }
 ```
 
-Note that if you upgrade the example project to gradle 8 or later, you may encounter a `Namespace not specified` build error. This is because the example project includes an AR library which is still using the old Gradle 7. To resolve this, remove the package name `com.UnityTechnologies.XR.Manifest` from `example/android/unityLibrary/xrmanifest.androidlib/AndroidManifset.xml` and add it to `example/android/unityLibrary/xrmanifest.androidlib/build.gradle`:
+~~Note that if you upgrade the example project to gradle 8 or later, you may encounter a `Namespace not specified` build error. This is because the example project includes an AR library which is still using the old Gradle 7. To resolve this, remove the package name `com.UnityTechnologies.XR.Manifest` from `example/android/unityLibrary/xrmanifest.androidlib/AndroidManifset.xml` and add it to `example/android/unityLibrary/xrmanifest.androidlib/build.gradle`:~~
+(this is now added automatically by the Unity exporter scripts)
 
 ```
 android {
@@ -123,39 +125,6 @@ You can downgrade later versions of Android Studio to use earlier versions of JD
 - tell Flutter to use the JDK using `flutter config --jdk-dir` - for example if you have downloaded to `/Library/Java/JavaVirtualMachines/`, use `flutter config --jdk-dir /Library/Java/JavaVirtualMachines/jdk-17.0.2.jdk/Contents/Home`
 - set JAVA_HOME to the same location
 - open the Android sub-project, go to All Settings -> Build, Execution & Deployment -> Build Tools -> Gradle, change the android Gradle project to use the new Gradle JDK)
-
-
-### Upgrading the Unity project to use JDK 21 / Gradle 8.4
-
-Alternatively if you prefer to use JDK 21 with the latest Android Studio, you need to take some steps to get it to work:
-
-1. Use versions of flutter which support later versions of Gradle, for example Flutter 3.29, and update `example/android/settings.gradle` and `example/android/gradle/wrapper/gradle-wrapper.properties` to use suitable versions of Gradle and AGP:
-
-```
-distributionUrl=https\://services.gradle.org/distributions/gradle-8.10.2-all.zip
-plugins {
-    id("com.android.application") version "8.7.0" apply false
-    id("org.jetbrains.kotlin.android") version "1.8.22" apply false
-}
-```
-
-2. Set `ndkVersion = "27.0.12077973"` in `example/android/app/build.gradle`
-3. Remove `ndkPath` from `example/android/app/unityLibrary/build.gradle` which points to the older NDK embedded with Unity and instead set `ndkVersion = "27.0.12077973"`
-4. Install NDK 27.0.12077973 using Android Studio SDK manager
-5. Update source compatibility targets in `example/app/android/build.gradle`:
-```
-compileOptions {
-      sourceCompatibility JavaVersion.VERSION_17
-      targetCompatibility JavaVersion.VERSION_17
-}
- 
-kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_17
-}
-```
-
-5. Add `namespace 'com.UnityTechnologies.XR.Manifest'` to `example/app/android/unityLibrary/xrmanifest.androidlib/build.gradle`
-
 
 
 ## Changing dependencies to local paths
