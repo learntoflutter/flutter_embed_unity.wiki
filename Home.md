@@ -71,6 +71,15 @@ The version of `com.android.application` in `flutter_embed_unity/example/android
 
 The following are the versions of Gradle and AGP which the `flutter create` command uses in new projects, for different versions of Flutter. These should be considered the recommended versions to use:
 
+**Flutter 3.32.4**
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.12-all.zip
+plugins {
+    id("com.android.application") version "8.7.3" apply false
+    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+}
+```
+
 **Flutter 3.29.0**
 ```
 distributionUrl=https\://services.gradle.org/distributions/gradle-8.10.2-all.zip
