@@ -81,7 +81,7 @@ plugins {
 ```
 
 
-**Flutter 3.32.4**
+**Flutter 3.32.8**
 ```
 distributionUrl=https\://services.gradle.org/distributions/gradle-8.12-all.zip
 plugins {
