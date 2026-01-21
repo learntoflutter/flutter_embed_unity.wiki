@@ -6,9 +6,11 @@ This plugin is organised as follows:
 
 - `flutter_embed_unity`: this is the main app-facing package, which you should depend on in your Flutter app's `pubspec.yaml`
 - `flutter_embed_unity_2022_3_android`: the Android platform package for this plugin, supporting Unity 2022.3 LTS
-- `flutter_embed_unity_2022_3_ios`: the iOS platform package for this plugin, supporting Unity 2022.3 LTS
+- `flutter_embed_unity_6000_0_android`: the Android platform package for this plugin, supporting Unity 6000.0 LTS. This is a separate package on Android due to breaking changes in Unity.
+- `flutter_embed_unity_2022_3_ios`: the iOS platform package for this plugin, supporting Unity 2022.3 LTS and 6000.0 LTS
 - `flutter_embed_unity_platform_interface`: The package that glues the app-facing package to the platform package(s). This package declares an interface that any platform package must implement to support the app-facing package. Having a single package that defines this interface ensures that all platform packages implement the same functionality in a uniform way.
-- `example_unity_2022_3_project`: a Unity project for building into the example project, for demo and development purposes
+- `example_unity_2022_3_project`: a Unity 2022.3 project for building into the example project, for demo and development purposes
+- `example_unity_6000_0_project`: a Unity 6000.0 project for building into the example project, for demo and development purposes
 
 For example, if you wanted to support Unity 2019.4 on Android, you would create a separate package called `flutter_embed_unity_2019_4_android` by copying the `flutter_embed_unity_2022_3_android` and making changes as required (it would be best to keep the structure as similar as possible to help maintainability by other contributors).
 
@@ -71,7 +73,17 @@ The version of `com.android.application` in `flutter_embed_unity/example/android
 
 The following are the versions of Gradle and AGP which the `flutter create` command uses in new projects, for different versions of Flutter. These should be considered the recommended versions to use:
 
-**Flutter 3.35.1**
+**Flutter 3.38.7**
+```
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.14-all.zip
+plugins {
+    id("com.android.application") version "8.11.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+}
+```
+
+
+**Flutter 3.35.7**
 ```
 distributionUrl=https\://services.gradle.org/distributions/gradle-8.12-all.zip
 plugins {
